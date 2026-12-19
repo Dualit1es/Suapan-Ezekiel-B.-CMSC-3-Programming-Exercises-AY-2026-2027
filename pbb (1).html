@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PBB Collab 3.0</title>
+    <style>
+/* === Link and Button Pseudo-classes === */
+a:link { color: blue; }
+a:visited { color: purple; }
+a:hover { color: red; }
+a:active { color: orange; }
+
+button:hover { background-color: lightblue; }
+button:focus { outline: 2px solid blue; }
+button:disabled { background-color: lightgray; }
+
+/* === Input Pseudo-classes === */
+input:checked { accent-color: green; }
+input:required { outline: 2px solid orange; }
+input:valid { accent-color: green; }
+input:invalid { accent-color: red; }
+
+/* === Location Pseudo-class === */
+section:target {
+  background-color: lightyellow;
+  border: 2px solid orange;
+}
+
+/* === Pseudo-elements === */
+p::first-line { color: blue; font-weight: bold; }
+p::first-letter { font-size: 30px; color: red; }
+::selection { background-color: yellow; color: black; }
+
+/* === Attribute Selectors === */
+a[download] { color: green; }
+input[type="radio"] { cursor: pointer; }
+a[href^="https"] { background-color: lightyellow; }
+a[href$=".pdf"] { font-weight: bold; }
+a[href*="gmanetwork"] { color: red; }
+
+/* === Page theme (matches profile-styled.html) === */
+:root {
+  --ink: darkblue;
+  --accent: purple;
+  --soft: lavender;
+  --sky: lightblue;
+  --cream: lightyellow;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--cream), white 70%);
+  margin: 0;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+p { font-size: 18px; margin: 0 0 10px; }
+
+.page { max-width: 760px; margin: 0 auto; }
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, rebeccapurple, darkblue);
+  color: white;
+  border-radius: 14px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 6px 18px rgba(45, 49, 66, 0.2);
+}
+
+.hero h1 { margin: 4px 0 8px; font-size: 2.4rem; }
+.hero p { margin: 0; color: white; }
+
+/* Keep the lab's first-line / first-letter effects out of the dark header */
+.hero p::first-line,
+.hero p::first-letter {
+  color: inherit;
+  font-size: inherit;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 14px;
+  color: var(--sky);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+}
+
+/* Links */
+a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a:focus-visible { outline: 3px solid orange; outline-offset: 3px; }
+
+nav a:link,
+nav a:visited {
+  color: white;
+  background: none;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+nav a:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+
+nav a[href^="https"] {
+  background: none;
+  color: var(--sky);
+  border-bottom-color: var(--sky);
+}
+
+a[href^="https"]::after { content: " \2197"; font-size: 0.8em; }
+
+/* Cards */
+.card {
+  background-color: white;
+  border-left: 10px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 6px 18px rgba(45, 49, 66, 0.1);
+  scroll-margin-top: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(45, 49, 66, 0.18);
+}
+
+.card:target { border: 2px solid orange; border-left: 10px solid orange; }
+
+.card h2 { margin: 0 0 14px; font-size: 1.5rem; }
+
+.card h2::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.card:target h2::before { background: orange; }
+
+.card p { color: black; }
+
+/* Nominee options as pills */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 6px 16px;
+  color: black;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.option:nth-child(even) { background: var(--sky); }
+.option:hover { transform: translateY(-2px); }
+.option:has(input:checked) { box-shadow: 0 0 0 3px var(--accent); }
+
+.note { margin-top: 8px; }
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 8px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+button:hover { color: var(--ink); transform: translateY(-2px); }
+button:disabled { color: gray; cursor: not-allowed; transform: none; }
+
+footer { margin-top: 24px; }
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, blue, lightyellow, blue);
+  margin: 0 0 16px;
+}
+
+@media (max-width: 560px) {
+  body { padding: 20px 12px; }
+  .hero h1 { font-size: 1.9rem; }
+}
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <header class="hero">
+        <p class="eyebrow">PBB Collab 3.0</p>
+        <h1>WHO WILL YOU SAVE?</h1>
+        <p>One Kapamilya. One Kapuso. Your vote matters!</p>
+        <nav>
+            <a href="#kapamilya">Kapamilya Nominees</a>
+            <a href="#kapuso">Kapuso Nominees</a>
+            <a href="https://www.gmanetwork.com">PBB Updates</a>
+        </nav>
+    </header>
+
+    <main>
+        <form>
+            <section id="kapamilya" class="card">
+                <h2>Kapamilya Nominees</h2>
+                <p>Who deserves to stay in the Big Brother house?</p>
+                <div class="options">
+                    <label class="option"><input type="radio" name="kapamilya" required> Calix Esguerra</label>
+                    <label class="option"><input type="radio" name="kapamilya"> Primo Alterado</label>
+                    <label class="option"><input type="radio" name="kapamilya"> Nathan Garcia</label>
+                </div>
+            </section>
+
+            <section id="kapuso" class="card">
+                <h2>Kapuso Nominees</h2>
+                <p>Who deserves to stay in the Big Brother house?</p>
+                <div class="options">
+                    <label class="option"><input type="radio" name="kapuso" required> Ethan Benares</label>
+                    <label class="option"><input type="radio" name="kapuso"> Nicole Fortuna</label>
+                    <label class="option"><input type="radio" name="kapuso"> Mikee Quintos</label>
+                </div>
+            </section>
+
+            <p class="note">Choose one from each team. Walang bias? Sure ka?</p>
+
+            <div class="actions">
+                <button type="submit">Save My Housemates!</button>
+                <button type="button" disabled>Voting Closed</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <hr>
+        <a href="pbb-guide.pdf" download>Download Fan Guide</a>
+    </footer>
+
+</div>
+</body>
+</html>

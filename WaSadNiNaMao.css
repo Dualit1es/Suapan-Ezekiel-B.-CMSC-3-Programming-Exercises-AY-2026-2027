@@ -1,0 +1,64 @@
+/* Element selector #1 */
+body {
+  font-family: Arial, sans-serif;
+  color: brown;
+  background: linear-gradient(160deg, lightyellow 100%, pink 100%);
+  margin: 0;
+  padding: 40px 20px;
+}
+
+/* Element selector #2 */
+p {
+  font-size: 18px;
+}
+
+
+/* Class selector */
+.card {
+  background-color: white;
+  border-left: 10px solid purple;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 6px 18px rgba(45, 49, 66, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(45, 49, 66, 0.18);
+}
+
+.card p {
+  color: darkgray;
+}
+
+/* Highlight pills */
+mark {
+  background: linear-gradient(120deg, yellow, pink);
+  color: darkgray;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Links with pseudo-class hover */
+a {
+  color: purple;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid lightpurple;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a:hover {
+  color: pink;
+  border-bottom-color: pink;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, brown, lightyellow, brown);
+  margin: 24px 0;
+}
